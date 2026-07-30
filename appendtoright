@@ -1,0 +1,46 @@
+Sub ConsolidateData()
+
+    Dim mainWB As Workbook
+    Dim wsMaster As Worksheet
+    Dim folderPath As String
+    Dim sourceWB As Workbook
+    Dim sourceWS As Worksheet
+    Dim lastRow As Long
+    
+'Set your master workbook
+    Set mainWB = ThisWorkbook
+
+'Set the master "Data" worksheet
+    Set wsMaster = mainWB.Sheets("XXX") 'where to paste to
+
+'Specify the folder path where your source workbooks are located
+folderPath = "XXX" 
+
+'Get the first file in the folder
+    Dim filename As String
+filename = Dir(folderPath & "*.xlsx")
+
+'Loop through all files in the folder
+    Do While filename <> ""
+'Open the workbook
+        Set sourceWB = Workbooks.Open(folderPath & filename)
+'Set the source worksheet (change "Journal Entries" to your sheet name)
+        Set sourceWS = sourceWB.Sheets(3)
+
+'Copy range from source worksheet
+sourceWS.Range("A1:U20").Copy
+
+'Find the last row in the master "Data" sheet
+lastCol = wsMaster.Cells(5, wsMaster.Columns.Count).End(xlToLeft).Column
+
+'Paste into the master "Data" worksheet
+wsMaster.Cells(1, lastCol + 1).PasteSpecial xlPasteValues 'Pasting starting from column B
+
+Application.CutCopyMode = False 'Clear clipboard
+
+sourceWB.Close SaveChanges:=False  'Close the source workbook without saving
+
+filename = Dir 'Move to the next file in the folder
+Loop
+End Sub
+

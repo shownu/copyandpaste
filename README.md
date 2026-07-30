@@ -1,0 +1,1 @@
+To avoid copying and pasting from lots of workbooks that all looked exactly the same, I wrote some code which did it automatically for any files in a particular folder. Option to delete columns based on phrases they contain.

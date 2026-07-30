@@ -1,0 +1,14 @@
+Sub DeleteColumns() 'deletes columns containing specific text
+
+    Dim c As Long
+    
+    Application.ScreenUpdating = False
+    
+'   Loop through columns backwards
+    For c = 233 To 1 Step -1 'change to width of table
+        If Cells(3, c).Value = "Unit Rebate" Then Cells(1, c).EntireColumn.Delete
+    Next c
+
+    Application.ScreenUpdating = True
+    
+End Sub
